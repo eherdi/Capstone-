@@ -1,47 +1,23 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <link rel="stylesheet"  href="{{ url_for('static', filename='style.css') }}" />
-    <title>Talk to you soon</title>
-</head>
-<body>
-    <div id="wrapper">
+{% extends "base.html "%}
 
-    <header>
+{% block title %} Good bye {% endblock %}
 
-    <h1>All done</h1>
+{% block header %}<h1> see You soon </h1>{% endblock%}
 
-	<nav>
+{% block content %}
 
-		 
-		<label> menu
-		<input type="checkbox" />
-		<span class="space">	
-		<a href="{{ url_for('home') }}"> home </a>
-		<a> request </a>
-		<a href="{{ url_for('paint') }}"> paint </a>
-		<a href="{{ url_for('Works') }}"> works </a>
-		<a href="{{ url_for('consultation') }}"> consultation </a>
-		</span>
-		</label>
-		
 
-	</nav> 
-    </header>
+    <h2>We will reach out in as soon as possible. Thank you {{email_context.fullname}}</h2>
 
-    <main>
-    <h2>We will reach out in as soon as possible. Thank you {{fullname}}</h2>
+<h3> Summary  </h3>
+	<ul>
+	    <li>Full name: {{email_context.fullname}} </li>
+	    <li>Email: {{email_context.email}}       </li>
+	    <li>Phone: {{email_context.phone}}  </li>
+	    <li>Area: {{email_context.Paint}} </li>
+	    <li>Condition: {{email_context.condition}} </li>
+	    <li>Location: {{email_context.location}} </li>
+	    <li>Moving Furniture: {{email_context.furniture}} </li>
+    </ul>
 	
-	<h4>  {{email_context}} </h4>
-
-	
-	</main>
-	
-
-
-	
-
-    </div>
-</body>
-</html>
+{% endblock %}

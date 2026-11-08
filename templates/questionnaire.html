@@ -1,43 +1,19 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <title>request</title>
-	<link rel="stylesheet"  href="{{ url_for('static', filename='style.css') }}" />
-</head>
-<body>
-	<div id="wrapper">
+{% extends "base.html "%}
 
-	<header>
-			
-	<h1>request</h1>
-	
-	<nav>
+{% block title %} Questionnaire {% endblock %}
 
-		 
-		<label> menu
-		<input type="checkbox" />
-		<span class="space">	
-		<a href="{{ url_for('home') }}"> home </a>
-		<a> request </a>
-		<a href="{{ url_for('paint') }}"> paint </a>
-		<a href="{{ url_for('Works') }}"> works </a>
-		<a href="{{ url_for('consultation') }}"> consultation </a>
-		</span>
-		</label>
-		
+{% block header %} <h1> Questions </h1> {% endblock %}
 
-	</nav> 
-	</header>
-	<main>
-	
-	<h2> Please answer these questions </h2>
+{% block content %}
+
+
+	<h2>  Please answer these questions  </h2>
 	
 	
 	<form method="post" action="/client_request/questionnaire">
 		
 			<h3> Basic Information </h3>
-			<label for="FirstName"> Full Name </label>
+			<label for="FullName"> Full Name </label>
 			<input type="text" name="FullName" id="FullName" required="required"/>
 			
 			<label for="Email"> E-mail </label>
@@ -78,7 +54,7 @@
 				<label>Exposed materials</label>
 				<input type=checkbox name=condition id="Exposed materials" value="Exposed materials"/>
 				<label>other</label>
-				<input type=checkbox name=condition id="other" value="other"/>
+				<input type=checkbox name=condition id="others" value="other"/>
 
 			</fieldset>
 
@@ -95,12 +71,5 @@
 			<input id="submit" type="submit" value="submit"/>
 				
 		</form>
-	
-	</main>
-	<footer>
-		<a href="mailto:erickherediamarqeu@lewis.edu"> test email </a>
-	</footer>
-	</div>
-</body>
-</html>
 
+ {% endblock %}

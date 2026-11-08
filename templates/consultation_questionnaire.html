@@ -1,0 +1,83 @@
+{% extends "base.html" %}
+
+{% block title %} Consulation Questionnaire {% endblock %}
+
+{% block header %} <h1> Questions </h1> {% endblock %}
+
+{% block content %}
+
+	<form method="post" action="/consultation/questionnaire">
+		
+			<h3> Basic Information </h3>
+			<label for="FullName"> Full Name </label>
+			<input type="text" name="FullName" id="FullName" required="required"/>
+			
+			<label for="Email"> E-mail </label>
+			<input type="email" name="Email" id="Email" required="required"/>
+			
+			<label for="Phone"> Phone </label>
+			<input type="text" name="Phone" id="Phone" required="required"/>
+			
+			<fieldset><legend>location</legend>
+				<label>outdoors</label>
+				<input type="radio" name="location" id="outdoors" value="outdoors" required="required"/>
+				<label>indoors</label>
+				<input type="radio" name="location" id="indoors" value="indoors"  required="required"/><br>
+			</fieldset>
+	
+
+			<fieldset><legend>What do you need painted</legend>
+				<label>House</label>
+				<input type=checkbox name=paint id="house" value="house"/>
+				<label>Rooms</label>
+				<input type=checkbox name=paint id="rooms" value="rooms"/>
+				<label>Sheds</label>
+				<input type=checkbox name=paint id="sheds" value="sheds"/>
+				<label>Other</label>
+				<input type=checkbox name=paint id="other" value="other"/>
+			</fieldset>
+
+			<fieldset><legend>Condition of your paint</legend>
+			
+				<label>Peeling</label>
+				<input type=checkbox name=condition id="Peeling" value="Peeling"/>
+				<label>Cracking</label>
+				<input type=checkbox name=condition id="Cracking" value="Cracking"/>
+				<label>Bubbling</label>
+				<input type=checkbox name=condition id="Bubbling " value="Bubbling"/>
+				<label>Damaged</label>
+				<input type=checkbox name=condition id="Damaged " value="Damaged "/>
+				<label>Exposed materials</label>
+				<input type=checkbox name=condition id="Exposed materials" value="Exposed materials"/>
+				<label>other</label>
+				<input type=checkbox name=condition id="others" value="other"/>
+
+			</fieldset>
+
+			<fieldset><legend>Do need us to move furniture</legend>
+
+				<label>yes</label><br>
+				<input type="radio" name="furniture" id="yes" value="yes"  required="required"/><br>
+				<label>No</label><br>
+				<input type="radio" name="furniture" id="no" value="no"  required="required"/><br>
+
+			</fieldset>
+
+		<fieldset><label>Meet Time </label>
+
+		<label for="AppointmentDate">select date </label>
+		<input type="date" id="AppointmentDate" Name="AppointmentDate" min="2026-11-11" value="2026-11-11" max="2026-12-31"/>
+		
+
+
+
+		</fieldset>
+		
+		<label for="info"> Any Concerns </label>
+		<textarea name="info" id="info" rows="5" cols="20" required="required" ></textarea >
+		
+		<input id="submit" type="submit" value="submit"/>
+				
+		</form>
+
+ {% endblock %}
