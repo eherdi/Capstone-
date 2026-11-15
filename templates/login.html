@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+
+{% block title %} login {% endblock %}
+
+{% block header %} <h1>login</h1> {% endblock %}
+
+{% block content %}
+
+	<label for="userMail">Email</label>
+	<input name="userMail" id="userMail"/>
+	<br/>
+	
+	<label for="userPassword">Password</label>
+	<input name="userPassword" id="userPassword">
+	
+	<br/>
+	<p> Need an Account?</p>
+	<a href="{{url_for('creation')}}"> Create Account </a>
+	
+	
+
+
+{% endblock %}
+

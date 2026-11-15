@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+
+{% block title %} Create {% endblock %}
+
+{% block header %} <h1>Create</h1> {% endblock %}
+
+{% block content %}
+
+
+    <form method="post" action="/login/creation">
+
+        <label for="Firstname">First Name</label>
+        <input type="text" name="Firstname" id="Firstname" required>
+        <label for="Lastname"> Last Name </label>
+        <input type="text" name="Lastname" id="Lastname" required>
+        <label for="Useremail"> Email </label>
+        <input type="text" name="Useremail" id="Useremail" required>
+         <label for="Password">Password</label>
+        <input type="text" name="Password" id="Password" required>
+        <input id="submit" type="submit" value="submit"/>
+
+
+    </form>
+
+
+{% endblock %}
