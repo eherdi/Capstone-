@@ -1,23 +1,26 @@
+import bcrypt
 from flask import *
+from flask_bcrypt import Bcrypt
 from flask_mail import Mail
 import yagmail
-from flask_mysqldb import MySQL
 from yagmail import Client
-import MySQLdb
-
+import  pymysql
 
 
 app = Flask(__name__)
+app.secret_key = "13459865"
 mail = Mail(app)
+bcrypt = Bcrypt(app)
 
+def databases():
+    host = 'localhost'
+    user = 'root'
+    password = 'pretend there a password here'
+    database= 'paint'
 
-app.config['MYSQL_HOST'] = 'localhost'
-app.config['MYSQL_USER'] = 'root'
-app.config['MYSQL_PASSWORD'] = 'pretend there a password here'
-app.config['MYSQL_DB'] = 'paint'
+    conn = pymysql.connect (host=host, user=user, password=password, db=database)
 
-mysql = MySQL(app)
-
+    return conn
 
 #
 def mailcontent():
@@ -52,21 +55,56 @@ def sent (message):
 #
 def account():
 
-    email = request.form.get("Useremail")
+    useremail = request.form.get("Useremail")
     first_name =request.form.get("Firstname")
     last_name = request.form.get("Lastname")
     password = request.form.get("Password")
+    hashed = bcrypt.generate_password_hash(password).decode("utf-8")
 
-    return 0
+
+    acc = databases()
+    cursor = acc.cursor()
+
+    exist = cursor.execute("SELECT 1 FROM users WHERE email = %s LIMIT 1", (useremail,))
+
+
+    if exist == 1:
+        flash("This email already exists")
+        acc.commit()
+        acc.close()
+
+        return redirect(url_for('creation'))
+    else:
+        cursor.execute("INSERT INTO users (first_name, last_name, email, password) values (%s, %s, %s, %s)",
+                   (first_name, last_name, useremail, hashed))
+
+        acc.commit()
+        acc.close()
+
+        return 0
 
 
 def access():
 
-    email = request.form.get("Useremail")
-    password = request.form.get("password")
+    email = request.form.get("userMail")
+    password = request.form.get("userPassword")
 
-    return 0
+    acc = databases()
+    cursor = acc.cursor()
 
+    cursor.execute("SELECT password FROM users WHERE email = %s", (email,))
+
+    hashed_password = cursor.fetchone()
+
+    if hashed_password and bcrypt.check_password_hash(hashed_password[0], password):
+
+        acc.close()
+        flash("You have successfully logged in")
+        return redirect(url_for('login'))
+
+    acc.close()
+    flash("Renter login information")
+    return redirect(url_for('login'))
 
 #
 @app.route('/')
@@ -133,13 +171,24 @@ def works():
 
 
 #
-@app.route("/login")
+@app.route("/login", methods=["GET", "POST"])
 def login():
+    if request.method == "GET":
+
+        return render_template('login.html')
+
+    elif request.method == "POST":
+
+        access()
+        return render_template('login.html')
+
+
+
     return render_template('login.html')
 
 
 #
-@app.route("/login/creation")
+@app.route("/login/creation", methods=["GET", "POST"])
 def creation():
 
     if request.method == "GET":
