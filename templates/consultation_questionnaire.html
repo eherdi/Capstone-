@@ -6,6 +6,20 @@
 
 {% block content %}
 
+	
+	<h2> Attention!!! </h2>
+	<p> From {{start}} to {{ end }} are unable </p>
+	
+	
+{% with messages = get_flashed_messages()%}
+{% if messages%}
+    {% for message in messages%}
+    <p>{{message}}</p>
+    {%endfor%}
+    {%endif%}
+    {%endwith%}
+
+
 	<form method="post" action="/consultation/questionnaire">
 		
 			<h3> Basic Information </h3>
@@ -66,7 +80,7 @@
 		<fieldset><label>Meet Time </label>
 
 		<label for="AppointmentDate">select date </label>
-		<input type="date" id="AppointmentDate" Name="AppointmentDate" min="2026-11-11" value="2026-11-11" max="2026-12-31"/>
+		<input type="date" id="AppointmentDate" Name="AppointmentDate" min="{{today}}" value="2026-12-15" />
 		
 
 

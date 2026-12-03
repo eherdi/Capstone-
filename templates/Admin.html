@@ -1,0 +1,72 @@
+{% extends "base.html"%}
+
+{% block title %} Questionnaire {% endblock %}
+
+{% block header %} <h1> Admin tools </h1> {% endblock %}
+
+{% block content %}
+
+{% with messages = get_flashed_messages()%}
+{% if messages%}
+    {% for message in messages%}
+    <p>{{message}}</p>
+    {%endfor%}
+    {%endif%}
+    {%endwith%}
+
+
+	
+	<form method="post" action="/tools">
+	
+		<h3> Date Blockout  </h3>
+		
+		<fieldset>
+		<label for="mindate">Select Start Date </label>
+		<input type="date" id="mindate" Name="mindate"/>
+		</fieldset>
+		
+		<fieldset>
+		<label for="maxdate">Select End Date </label>
+		<input type="date" id="maxdate" Name="maxdate" />
+		</fieldset>
+		
+		<input id="submit" type="submit" value="submit" name="blockout"/>
+	
+	</form>
+	
+	<br>
+		
+	<form method="post" action="/tools" enctype="multipart/form-data">
+	
+		<h3> Image Carousel </h3>
+		
+		<fieldset>
+			
+			<input type="radio" name="update" id="1" value="1" required="required"/>
+			<label for="main">Main image</label><br/>
+			<input type="radio" name="update" id="2" value="2" required="required"/>
+			<label for="second">Second Image</label><br/>
+			<input type="radio" name="update" id="3" value="3" required="required"/>
+			<label for="last">Last Image</label><br/>
+			
+		</fieldset>
+		
+		<label for="description"> Description </label>
+		<textarea name="description " id="description" rows="5" cols="20" required="required" ></textarea >
+		
+	
+		<fieldset><legend> files upload </legend>
+		<label for="filename"> Name: </label>
+		<input type="text" id="filename" name="filename"><br>
+		
+		<label for="upload"> upload: </label>
+		<input type="file" id="upload" name="file" accept="image/png, .jpeg, .jpg"> 
+		
+		</fieldset>
+		
+		<input id="submit" type="submit" value="submit" name="carousel"/>
+	
+	
+	</form>
+
+{% endblock %}
