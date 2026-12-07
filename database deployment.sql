@@ -12,7 +12,7 @@ ID INT AUTO_INCREMENT PRIMARY KEY,
 name VARCHAR(255),
 description VARCHAR(255),
 filesnames VARCHAR(255),
-postion INT,
+postion INT
 
 );
 
@@ -22,7 +22,7 @@ first_name VARCHAR(255),
 last_name VARCHAR(255),
 Email VARCHAR(255) UNIQUE,
 password VARCHAR(255),
-usertype VARCHAR(255) DEFAULT client
+usertype VARCHAR(255) DEFAULT "client"
 
 
 );
